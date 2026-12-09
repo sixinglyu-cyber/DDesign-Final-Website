@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level Up Pronunciation | Story Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">L</span><div><strong>Level up pronunciation</strong><small id="headerSubtitle">Stories</small></div></div>
+    <nav class="top-nav" aria-label="Main navigation">
+      <button class="text-button" id="libraryButton" type="button">Story Library</button>
+      <button class="text-button" id="parkourButton" type="button">Bean Parkour</button>
+      <button class="text-button" id="parkourButton" type="button">Bean Parkour</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="library-screen" id="libraryScreen">
+      <div class="page-heading"><p class="eyebrow">SHORT STORIES · SPEAKING PRACTICE</p><h1>Choose a Story</h1><p>Pick a short story and practise it one sentence at a time.</p></div>
+      <div class="story-grid" id="storyGrid"></div>
+      <p class="library-tip">Listen to each sentence, notice the syllables, then record your own voice.</p>
+    </section>
+
+    <section class="practice-screen" id="practiceScreen" hidden>
+      <div class="practice-heading">
+        <div><p class="eyebrow" id="practiceStoryLabel">SHORT STORY 01</p><h1 id="practiceTitle">The Blue Ticket</h1></div>
+        <div class="sentence-count"><strong id="sentenceCount">Sentence 1/8</strong><span id="elapsedTime">One step at a time</span></div>
+      </div>
+      <div class="progress-wrap" aria-label="Story progress">
+        <div class="step-track" id="stepTrack"></div>
+        <div class="progress-line"><span id="progressFill"></span></div>
+      </div>
+
+      <article class="sentence-card">
+        <p class="instruction">Listen to the sentence, then read it aloud.</p>
+        <h2 id="targetSentence" class="practice-sentence" hidden></h2>
+
+        <div class="embedded-shadowing">
+          <p class="small-label">CHINESE MEANING + SPEAKING PRACTICE</p>
+          <p class="shadow-chinese" id="shadowChinese">中文句子</p>
+          <div class="shadow-gloss-layout">
+            <div class="shadow-english-area">
+              <p class="shadow-english" id="shadowEnglish" aria-label="Click any English word to see its Chinese meaning">English sentence</p>
+              <p class="gloss-inline-hint">Tip: Click any English word to see its Chinese meaning.</p>
+            </div>
+            <aside class="gloss-result shadow-gloss-result" id="storyGlossResult" aria-live="polite">
+              <span class="small-label">CHINESE WORD GLOSS</span>
+              <p class="gloss-placeholder" id="storyGlossText">点击英文单词，查看中文释义。</p>
+            </aside>
+          </div>
+          <div class="shadow-buttons">
+            <button class="action-button" id="playSourceButton" type="button">▶ Play source</button>
+            <button class="action-button" id="startShadowRecordButton" type="button">● Start recording</button>
+            <button class="action-button" id="stopShadowRecordButton" type="button" disabled>■ Stop</button>
+            <button class="action-button" id="playRecordingButton" type="button">▶ Play my recording</button>
+          </div>
+          <p class="record-status" id="shadowStatus" role="status">Play the source sentence, record your voice, then compare them.</p>
+          <p class="microphone-note">Recording uses your browser microphone. Allow access when asked. Requires localhost or HTTPS.</p>
+        </div>
+        <div class="syllable-box"><span class="small-label">SYLLABLE HELP</span><p id="syllableText"></p></div>
+      </article>
+
+      <div class="bottom-row">
+        <button class="secondary-button" id="backButton" type="button">← Previous</button>
+        <button class="primary-button" id="nextButton" type="button">Next sentence →</button>
+      </div>
+      <p class="microphone-note">Microphone access works best in Chrome or Edge on localhost or HTTPS.</p>
+    </section>
+
+
+    <section class="parkour-screen" id="parkourScreen" hidden>
+      <div class="page-heading"><p class="eyebrow">SPEAK · UNLOCK · JUMP</p><h1>Bean Parkour</h1><p>Say the practice sentence clearly to unlock the next level. Then guide your yellow bean to the finish!</p></div>
+      <div class="parkour-layout">
+        <aside class="parkour-side">
+          <div class="parkour-panel"><span class="small-label">LEVELS</span><div id="parkourLevelList" class="level-list"></div></div>
+          <div class="parkour-panel"><span class="small-label">YOUR BEAN SKINS</span><div id="skinList" class="skin-list"></div></div>
+        </aside>
+        <div class="parkour-main">
+          <div class="parkour-panel speech-panel"><div class="level-heading"><div><span class="small-label" id="parkourLevelLabel">LEVEL 1</span><h2 id="parkourLevelName">Sunny Start</h2></div><span class="difficulty" id="parkourDifficulty">Easy</span></div>
+            <p class="parkour-instruction">Read this new sentence aloud to unlock this level:</p><p class="parkour-sentence" id="parkourSentence">The bright yellow kite floats above the quiet garden.</p>
+            <div class="speech-actions"><button class="primary-button" id="speakUnlockButton" type="button">🎙 Say sentence to unlock</button><button class="secondary-button" id="newParkourSentenceButton" type="button">New sentence</button></div><p class="speech-status" id="parkourSpeechStatus" role="status">Your browser will check the words it recognises. Try speaking at a steady pace.</p>
+          </div>
+          <div class="game-frame"><canvas id="parkourCanvas" width="900" height="390" aria-label="2D parkour game"></canvas><div class="game-overlay" id="parkourOverlay">Unlock the level by saying the sentence above.</div></div>
+          <div class="game-controls"><span>Move: ← → or A / D</span><span>Jump: Space / ↑ / W</span><button class="secondary-button" id="restartParkourButton" type="button">Restart level ↻</button></div>
+          <p class="parkour-tip" id="parkourTip">Reach the golden flag to complete the level.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="parkour-screen" id="parkourScreen" hidden>
+      <div class="page-heading"><p class="eyebrow">SPEAK · UNLOCK · JUMP</p><h1>Bean Parkour</h1><p>Say the practice sentence clearly to unlock the next level. Then guide your yellow bean to the finish!</p></div>
+      <div class="parkour-layout">
+        <aside class="parkour-side">
+          <div class="parkour-panel"><span class="small-label">LEVELS</span><div id="parkourLevelList" class="level-list"></div></div>
+          <div class="parkour-panel"><span class="small-label">YOUR BEAN SKINS</span><div id="skinList" class="skin-list"></div></div>
+        </aside>
+        <div class="parkour-main">
+          <div class="parkour-panel speech-panel"><div class="level-heading"><div><span class="small-label" id="parkourLevelLabel">LEVEL 1</span><h2 id="parkourLevelName">Sunny Start</h2></div><span class="difficulty" id="parkourDifficulty">Easy</span></div>
+            <p class="parkour-instruction">Read this new sentence aloud to unlock this level:</p><p class="parkour-sentence" id="parkourSentence">The bright yellow kite floats above the quiet garden.</p>
+            <div class="speech-actions"><button class="primary-button" id="speakUnlockButton" type="button">🎙 Say sentence to unlock</button><button class="secondary-button" id="newParkourSentenceButton" type="button">New sentence</button></div><p class="speech-status" id="parkourSpeechStatus" role="status">Your browser will check the words it recognises. Try speaking at a steady pace.</p>
+          </div>
+          <div class="game-frame"><canvas id="parkourCanvas" width="900" height="390" aria-label="2D parkour game"></canvas><div class="game-overlay" id="parkourOverlay">Unlock the level by saying the sentence above.</div></div>
+          <div class="game-controls"><span>Move: ← → or A / D</span><span>Jump: Space / ↑ / W</span><button class="secondary-button" id="restartParkourButton" type="button">Restart level ↻</button></div>
+          <p class="parkour-tip" id="parkourTip">Reach the golden flag to complete the level.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="completion-screen" id="completionScreen" hidden>
+      <div class="completion-card">
+        <div class="stars" aria-hidden="true">★ ★ ★</div>
+        <p class="eyebrow">STORY FINISHED</p>
+        <h1>Story completed!</h1>
+        <div class="result-panel"><strong id="completionCount">You completed 8/8 sentences!</strong><p>Good job! Keep practising a little every day.</p></div>
+        <div class="completion-actions"><button class="primary-button" id="anotherStoryButton" type="button">Another story</button><button class="secondary-button" id="repeatStoryButton" type="button">Practise this story again ↻</button></div>
+      </div>
+    </section>
+
+
+  </main>
+  <footer><span>Level up pronunciation</span><span>Listen · Speak · Improve</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
